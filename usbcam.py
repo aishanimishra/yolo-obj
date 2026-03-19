@@ -2,7 +2,7 @@ import cv2
 from ultralytics import YOLO
 
 # Load YOLO model
-model = YOLO("yolov8n.pt")
+model = YOLO("yolo26n.pt")
 
 # Open USB camera
 cap = cv2.VideoCapture(0)

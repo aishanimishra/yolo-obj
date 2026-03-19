@@ -1,20 +1,16 @@
 import cv2
 from ultralytics import YOLO
 
-# Load a YOLO26n PyTorch model
-model = YOLO("yolov8n.pt")
+model = YOLO("best.pt")
 
-# Read image
-image_path = "image.jpg"
+image_path = "sample.jpg"
 frame = cv2.imread(image_path)
 
-# Run YOLO
-results = model(frame)
+# Add conf=0.15 to catch low confidence detections
+results = model(frame, conf=0.15)
 
-# Annotated image
 annotated_frame = results[0].plot()
 
-# Get inference time
 inference_time = results[0].speed['inference']
 fps = 1000 / inference_time if inference_time > 0 else 0
 text = f'FPS: {fps:.1f}'
